@@ -1,6 +1,6 @@
 # kristopherkinzler.com
 
-My personal site and project portfolio, hosted on Cloudflare Pages straight from this repo: every push to `main` goes live.
+My personal site and project portfolio, hosted on Cloudflare straight from this repo: every push to `main` goes live.
 
 - `index.html`: home
 - `projects/`: one folder per project; `projects/ingest-engine/data.json` holds the case study's figures and is refreshed after the engine's nightly run
