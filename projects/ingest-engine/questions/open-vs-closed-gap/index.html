@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Open vs Closed Gap · Ingest Engine · Kristopher Kinzler</title>
+<meta name="description" content="Will open-weight models close to within six months of the best closed models by the end of 2027? The Ingest Engine's answer, shown as an argument map with every source used, held or left out.">
+<meta property="og:title" content="Will open models catch up? Asked of the Ingest Engine">
+<meta property="og:description" content="Will open-weight models close to within six months of the best closed models by the end of 2027? The Ingest Engine's answer, shown as an argument map with every source used, held or left out.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5fcf'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3EKK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+.crumbs{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:14px;margin-bottom:22px;color:var(--soft)}
+.crumbs a{color:var(--ink);text-decoration:none;font-weight:600}
+.crumbs a:hover{text-decoration:underline}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;font-size:14px;color:var(--soft)}
+/* VOICE work: the engine's second standing question, shown as an argument you can audit
+   IDEA a debate flowsheet: yardstick in the middle, case for on one side, case against on the other, every card traceable to its source
+   PICTURE argument map with weighted connectors into the verdict, then the database funnel and every candidate passage by fate
+   COLOUR ice ground, ink; deep teal for "toward yes", hot pink for "toward no"
+   TYPE Space Grotesk 500/700 + Inter
+   LAYOUT laptop: verdict across top, map in three columns beneath; phone: verdict, then yes / yardstick / no stacked */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--soft:light-dark(#3d5a66,#9fbfcb);--line:light-dark(#b5d6e1,#1d4252);--card:light-dark(#f2fafc,#0b2f3d);--yes:light-dark(#0b7a75,#3fd0c4);--no:#ff2e7e;--mid:light-dark(#06222e,#dff1f7)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.alt{background:var(--card);border-block:1px solid var(--line)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4vw,46px);font-weight:700;max-width:22ch}
+h2{font-size:clamp(22px,2.4vw,28px);margin-bottom:6px}
+h3{font-size:17px}
+p{margin:0}
+a{color:inherit}
+.q{font:500 15px/1.4 "Space Grotesk",sans-serif;color:var(--soft);margin-bottom:10px}
+.q b{color:var(--ink)}
+.sub{color:var(--soft);font-size:15px;max-width:72ch}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.lede{font-size:17px;margin-top:14px;max-width:62ch}
+.verdict{border-top:2px solid var(--ink);padding-top:14px}
+.vnum{font:700 clamp(44px,5vw,64px)/1 "Space Grotesk",sans-serif}
+.vnum small{font-size:.38em;font-weight:500;color:var(--soft);margin-left:8px}
+.meter{position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--no) 0 50%,var(--yes) 50% 100%);opacity:.9;margin:14px 0 6px}
+.meter i{position:absolute;top:-6px;width:4px;height:26px;background:var(--ink);border-radius:2px;transform:translateX(-2px)}
+.mlab{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+.change{margin:14px 0 0;padding:0;list-style:none;font-size:15px}
+.change li{padding:6px 0;border-top:1px solid var(--line)}
+.change b{font-weight:600}
+.map{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:20px}
+.map svg.links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.col{display:grid;gap:12px;align-content:start;position:relative;z-index:1}
+.colh{font:700 15px "Space Grotesk",sans-serif;display:flex;align-items:center;gap:8px}
+.colh i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.claim{all:unset;display:grid;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px;cursor:pointer;border-left:4px solid var(--c)}
+.claim:hover,.claim:focus-visible{border-color:var(--c);box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 30%,transparent)}
+.claim.on{outline:2px solid var(--c);outline-offset:2px}
+.claim .t{font-weight:600;font-size:15px;line-height:1.3}
+.claim .s{font-size:14px;color:var(--soft);line-height:1.4}
+.claim .m{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:13px;color:var(--soft)}
+.w{display:inline-flex;gap:3px}
+.w b{width:14px;height:6px;border-radius:3px;background:var(--line)}
+.w b.f{background:var(--c)}
+.center{display:grid;gap:12px;align-content:start}
+.vcard{background:var(--ink);color:var(--bg);border-radius:8px;padding:16px;text-align:center}
+.vcard .big{font:700 30px/1.05 "Space Grotesk",sans-serif}
+.vcard p{font-size:14px;opacity:.85;margin-top:6px}
+.yard{--c:var(--mid)}
+.ests{display:grid;gap:0;margin-top:14px}
+.est{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:12px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.est .src{color:var(--soft);line-height:1.3}
+.track{position:relative;height:22px}
+.track .bar{position:absolute;top:7px;height:8px;border-radius:4px;background:var(--ink)}
+.track .dot{position:absolute;top:4px;width:14px;height:14px;border-radius:50%;background:var(--ink);transform:translateX(-7px)}
+.axisrow{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:12px;font-size:13px;color:var(--soft)}
+.ax{position:relative;height:22px}
+.ax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.six{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed var(--no);z-index:0}
+.estwrap{position:relative}
+.sixlab{position:absolute;top:-22px;transform:translateX(-50%);font-size:13px;font-weight:600;color:var(--no);white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:16px}
+.funnel{display:grid;gap:6px}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-size:14px}
+.fr .bar{grid-column:1/-1;height:12px;border-radius:3px;background:var(--ink);opacity:.85}
+.fr:nth-last-child(-n+2) .bar{background:var(--yes);opacity:1}
+.fr b{font-variant-numeric:tabular-nums}
+.fates{display:grid;gap:4px}
+.lane{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:13px;padding:3px 0;border-top:1px solid var(--line)}
+.lane .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.dots{position:relative;height:30px}
+.dots button{all:unset;position:absolute;width:8px;height:8px;border-radius:50%;background:var(--ink);opacity:.55;transform:translate(-4px,-4px);cursor:pointer}
+.dots button:hover,.dots button:focus-visible{opacity:1;outline:2px solid var(--no);outline-offset:1px}
+.lane.used .dots button{background:var(--yes);opacity:.95}
+.lane.held .dots button{background:var(--no);opacity:.95}
+.lane.unread .dots button{opacity:.2}
+.dax{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3em;gap:10px;font-size:13px;color:var(--soft)}
+.pile{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px;margin-top:16px}
+.pile button{all:unset;display:block;border-top:3px solid var(--no);padding-top:10px;cursor:pointer}
+.pile p{font-size:15px;margin-top:6px}
+.pile small{display:block;color:var(--soft);font-size:13px;margin-top:6px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px 32px;font-size:15px;margin-top:12px}
+.how p{color:var(--soft)}
+.how b{color:var(--ink)}
+.panel{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));width:min(440px,calc(100vw - 32px));max-height:min(72vh,600px);overflow:auto;background:var(--bg);border:2px solid var(--ink);border-radius:8px;padding:16px 18px;box-shadow:6px 6px 0 color-mix(in srgb,var(--ink) 18%,transparent);z-index:5}
+.panel .x{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;background:none;color:var(--ink);font-size:22px;cursor:pointer;border-radius:6px}
+.panel .x:hover{background:var(--line)}
+.panel .k{font-size:13px;color:var(--soft)}
+.panel h3{font-size:20px;margin:2px 36px 6px 0}
+.ev{list-style:none;margin:10px 0 0;padding:0}
+.ev li{padding:9px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.4}
+.ev .note{display:block;margin-bottom:4px}
+.ev small{display:block;color:var(--soft);font-size:13px}
+@media(max-width:900px){.map{grid-template-columns:minmax(0,1fr);gap:20px}.map svg.links{display:none}.center{order:-1}.top,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.lane,.dax{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 2.4em}.est,.axisrow{grid-template-columns:minmax(0,8.5em) minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<section class="band"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Kristopher Kinzler</a><span>/</span><a href="/projects/">Projects</a><span>/</span><a href="/projects/ingest-engine/">Ingest Engine</a><span>/</span><span>Questions</span></nav>
+  <p class="q">Standing question · asked Dec 3, 2026 · <b>Will open-weight models close to within six months of the best closed models on major benchmarks by the end of 2027?</b></p>
+  <div class="top">
+    <div>
+      <h1>Leaning yes: they're already near the line, but the gap may stop shrinking</h1>
+      <p class="lede">Most sources the engine read put the best open models <b>about six months or less</b> behind today, measured the usual way. So the bar is close to met already. What keeps this from a confident yes is that the forces that helped open models catch up are being shut off: <b>distillation crackdowns, compute limits on Chinese labs, and harder private benchmarks</b> where open models fall further behind.</p>
+    </div>
+    <div class="verdict">
+      <div class="vnum">60%<small>chance of yes</small></div>
+      <div class="meter" aria-hidden="true"><i style="left:60%"></i></div>
+      <div class="mlab"><span>No</span><span>Medium-low confidence</span><span>Yes</span></div>
+      <ul class="change">
+        <li><b>Would move toward no:</b> Kimi K4 or GLM-5.5 slipping past mid-2027.</li>
+        <li><b>Would move toward yes:</b> a US open model (Ergo's successor) matching the best Chinese ones.</li>
+        <li><b>Watch:</b> the Artificial Analysis gap, in months, after each major release.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>The argument, card by card</h2>
+  <p class="sub">The yardstick sits in the middle. Line thickness shows how much weight each card carries. Click a card to see the passages behind it.</p>
+  <div class="map" id="map">
+    <svg class="links" id="links" aria-hidden="true"></svg>
+    <div class="col" id="colYes"><div class="colh"><i style="background:var(--yes)"></i>Pushes toward yes</div></div>
+    <div class="center" id="colMid">
+      <div class="vcard" id="vcard"><div class="big">60% yes</div><p>Near the line today; headwinds ahead</p></div>
+      <div class="colh"><i style="background:var(--ink)"></i>The yardstick</div>
+    </div>
+    <div class="col" id="colNo"><div class="colh"><i style="background:var(--no)"></i>Pushes toward no</div></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Where the sources put the gap today</h2>
+  <p class="sub">Each row is one independent estimate, in months behind the best closed model. Seven of ten land at six months or under. Repeats of the same figure are counted once.</p>
+  <div class="estwrap" id="estwrap" style="margin-top:30px"></div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>From the database to the answer</h2>
+  <p class="sub">What the engine searched, how much it read, and what happened to every passage it considered. Click a dot to see the passage.</p>
+  <div class="two">
+    <div><h3 style="margin-bottom:10px">The funnel</h3><div class="funnel" id="funnel"></div></div>
+    <div><h3 style="margin-bottom:10px">Every candidate passage, by what happened to it</h3><div class="fates" id="fates"></div></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Holding pile: evidence not yet trusted</h2>
+  <p class="sub">These could change the answer, but each has a problem: one source, no method, or an echo of a source already counted. They're re-checked as new material comes in.</p>
+  <div class="pile" id="pile"></div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>How this answer was made</h2>
+  <div class="how">
+    <p><b>Search.</b> Passages naming an open model (open-weight, Qwen, Kimi, GLM, DeepSeek, Llama and others) and, in the same sentence, a gap, benchmark or frontier word. Sponsor reads were left out.</p>
+    <p><b>Judging.</b> Every candidate with more than one matching sentence was read. The ones used became evidence under a claim; the rest were sorted by the main reason they were left out.</p>
+    <p><b>Weighing.</b> Claims are weighted by how many independent sources back them and how directly they speak to "months behind on major benchmarks". The 60% is a judgment from that balance, not a calculation.</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap foot"><span>Claims are as reported by the linked sources. Titles and links only, no full articles or transcripts. Also asked: <a href="/projects/ingest-engine/questions/ai-up-and-comers/">who are the up-and-comers in AI?</a></span><span>© 2026 Kristopher Kinzler</span></div></section>
+
+<aside class="panel" id="panel" hidden aria-live="polite"></aside>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtD=s=>{if(!s)return 'undated';const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-US',{month:'short',day:'numeric'})};
+const SIDE={yes:'var(--yes)',no:'var(--no)',measure:'var(--mid)'};
+let D;
+fetch('argument.json').then(r=>r.json()).then(j=>{D=j;init()}).catch(()=>{$('#map').textContent="Couldn't load the argument data."});
+
+function init(){
+  const card=c=>`<button type="button" class="claim" data-c="${c.id}" style="--c:${SIDE[c.side]}"><span class="t">${esc(c.title)}</span><span class="s">${esc(c.sum)}</span><span class="m"><span class="w" title="Weight">${[1,2,3].map(k=>`<b class="${k<=c.w?'f':''}"></b>`).join('')}</span>${c.ev.length} passage${c.ev.length===1?'':'s'} · ${esc([...new Set(c.ev.map(e=>e.show))].slice(0,2).join(', '))}${new Set(c.ev.map(e=>e.show)).size>2?'…':''}</span></button>`;
+  $('#colYes').insertAdjacentHTML('beforeend',D.claims.filter(c=>c.side==='yes').map(card).join(''));
+  $('#colNo').insertAdjacentHTML('beforeend',D.claims.filter(c=>c.side==='no').map(card).join(''));
+  $('#colMid').insertAdjacentHTML('beforeend',D.claims.filter(c=>c.side==='measure').map(card).join(''));
+  document.querySelectorAll('.claim').forEach(b=>b.addEventListener('click',()=>showClaim(b.dataset.c)));
+  const ro=new ResizeObserver(links);ro.observe($('#map'));
+  estimates(); funnel(); fates(); pile();
+}
+
+function links(){
+  const map=$('#map'),svg=$('#links'),v=$('#vcard');if(!v)return;
+  const R=map.getBoundingClientRect(),V=v.getBoundingClientRect();
+  const vx=V.left-R.left,vy=V.top-R.top+V.height/2,vw=V.width;
+  let g='';
+  document.querySelectorAll('#colYes .claim,#colNo .claim').forEach(el=>{
+    const c=D.claims.find(x=>x.id===el.dataset.c),B=el.getBoundingClientRect();
+    const yes=c.side==='yes',x1=yes?B.right-R.left:B.left-R.left,y1=B.top-R.top+B.height/2,x2=yes?vx:vx+vw,y2=vy+(y1-vy)*.12;
+    const mx=(x1+x2)/2;
+    g+=`<path d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}" fill="none" stroke="${SIDE[c.side]}" stroke-width="${c.w*2}" stroke-opacity="${.25+c.w*.2}" stroke-linecap="round"/>`;
+  });
+  svg.setAttribute('viewBox',`0 0 ${R.width} ${R.height}`);svg.innerHTML=g;
+}
+
+function estimates(){
+  const max=12,pct=v=>v/max*100;
+  const rows=D.est.map(e=>`<div class="est"><span class="src">${esc(e.src)}<br><span style="font-size:12px">"${esc(e.label)}"</span></span><div class="track">${e.lo===e.hi?`<span class="dot" style="left:${pct(e.lo)}%;background:${e.lo<=6?'var(--yes)':'var(--ink)'}"></span>`:`<span class="bar" style="left:${pct(e.lo)}%;width:${pct(e.hi-e.lo)}%;background:${e.hi<=6?'var(--yes)':'var(--ink)'}"></span>`}</div></div>`).join('');
+  const ticks=[0,3,6,9,12].map(t=>`<span style="left:${pct(t)}%">${t}${t===12?' mo':''}</span>`).join('');
+  $('#estwrap').innerHTML=`<div style="position:relative">${rows}<div class="axisrow"><span></span><div class="ax">${ticks}</div></div><div id="sixline"></div></div>`;
+  const place=()=>{const tr=document.querySelector('#estwrap .track'),W=$('#estwrap').getBoundingClientRect(),T=tr.getBoundingClientRect();const x=T.left-W.left+T.width*0.5;$('#sixline').innerHTML=`<div class="six" style="left:${x}px"></div><div class="sixlab" style="left:${x}px">six-month line</div>`};
+  place();new ResizeObserver(place).observe($('#estwrap'));
+}
+
+function funnel(){
+  const mx=Math.log10(D.funnel[0][1]);
+  $('#funnel').innerHTML=D.funnel.map(([l,n])=>`<div class="fr"><span>${esc(l)}</span><b>${n.toLocaleString()}</b><span class="bar" style="width:${Math.max(2,Math.log10(Math.max(n,1))/mx*100)}%"></span></div>`).join('')+`<p style="font-size:13px;color:var(--soft);margin-top:6px">Bar lengths use a log scale so the small steps stay visible.</p>`;
+}
+
+function fates(){
+  const t0=new Date(2026,9,28).getTime(),t1=new Date(2026,11,4).getTime();
+  const x=s=>{if(!s)return 99;const [y,m,d]=s.split('-').map(Number);return Math.min(99,Math.max(1,(new Date(y,m-1,d).getTime()-t0)/(t1-t0)*100))};
+  const order=['used','held','dup','nogap','modality','small','cost','unread'];
+  const by={};D.cands.forEach(c=>(by[c.fate]??=[]).push(c));
+  $('#fates').innerHTML=order.filter(f=>by[f]).map(f=>{
+    const cs=by[f],seen={};
+    return `<div class="lane ${f}"><span>${esc(D.fates[f])}</span><div class="dots">${cs.map(c=>{const k=Math.round(x(c.date));seen[k]=(seen[k]||0)+1;const y=6+((seen[k]-1)%4)*6;return `<button type="button" data-i="${c.i}" style="left:${x(c.date)}%;top:${y}px" aria-label="${esc(c.title)}"></button>`}).join('')}</div><span class="n">${cs.length}</span></div>`;
+  }).join('')+`<div class="dax"><span></span><div class="ax"><span style="left:${x('2026-11-01')}%">Nov 1</span><span style="left:${x('2026-11-16')}%">Nov 16</span><span style="left:${x('2026-12-01')}%">Dec 1</span></div><span></span></div>`;
+  $('#fates').addEventListener('click',e=>{const i=e.target.dataset?.i;if(i)showPassage(+i)});
+}
+
+function pile(){
+  $('#pile').innerHTML=D.hold.map(h=>`<button type="button" data-i="${h.i}"><h3>${esc(h.t)}</h3><p>${esc(h.why)}</p><small>${esc(h.show)} · ${fmtD(h.date)}</small></button>`).join('');
+  $('#pile').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showPassage(+b.dataset.i)});
+}
+
+const evItem=e=>`<li>${e.note?`<span class="note">${esc(e.note)}</span>`:''}${e.url?`<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a>`:esc(e.title)}<small>${esc(e.show)} · ${esc(e.kind)} · ${fmtD(e.date)}</small></li>`;
+function open(html){const p=$('#panel');p.innerHTML=`<button class="x" type="button" aria-label="Close">×</button>`+html;p.hidden=false;p.querySelector('.x').onclick=close;p.querySelector('.x').focus()}
+function close(){$('#panel').hidden=true;document.querySelectorAll('.claim.on').forEach(b=>b.classList.remove('on'))}
+function showClaim(id){
+  const c=D.claims.find(x=>x.id===id);close();document.querySelector(`.claim[data-c="${id}"]`)?.classList.add('on');
+  open(`<div class="k">${c.side==='yes'?'Pushes toward yes':c.side==='no'?'Pushes toward no':'The yardstick'} · weight ${c.w} of 3</div><h3>${esc(c.title)}</h3><p style="font-size:15px">${esc(c.sum)}</p><ul class="ev">${c.ev.map(evItem).join('')}</ul>`);
+}
+function showPassage(i){
+  const c=D.cands.find(x=>x.i===i)||D.hold.find(x=>x.i===i);if(!c)return;close();
+  const cl=(c.claims||[]).map(id=>D.claims.find(x=>x.id===id)?.title).filter(Boolean);
+  const h=D.hold.find(x=>x.i===i);
+  open(`<div class="k">${esc(D.fates[c.fate]||'Holding pile')}</div><h3>${esc(c.title)}</h3><ul class="ev">${evItem({...c,note:h?h.why:''})}</ul>${cl.length?`<p style="font-size:14px;margin-top:10px">Used in: ${cl.map(esc).join('; ')}</p>`:''}`);
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+}
+</script>
+</body>
+</html>
