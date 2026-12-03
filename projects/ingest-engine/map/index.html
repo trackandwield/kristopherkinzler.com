@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Map of the AI Conversation · Ingest Engine · Kristopher Kinzler</title>
+<meta name="description" content="A galaxy map of every passage the Ingest Engine stored in November 2026, a network of co-occurring AI terms, and the insights the two surfaced.">
+<meta property="og:title" content="A map of what the AI industry talked about in November">
+<meta property="og:description" content="A galaxy map of every passage the Ingest Engine stored in November 2026, a network of co-occurring AI terms, and the insights the two surfaced.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5fcf'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3EKK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+.crumbs{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:14px;margin-bottom:22px;color:var(--soft)}
+.crumbs a{color:var(--ink);text-decoration:none;font-weight:600}
+.crumbs a:hover{text-decoration:underline}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;font-size:14px;color:var(--soft)}
+/* VOICE work: an exploratory map of the Ingest Engine's database, plus the insights it surfaced
+   IDEA a star chart: every passage is a star, topics are constellations, terms form a network of lines
+   PICTURE the galaxy (23k passages placed by meaning, coloured by region) on a dark sky panel, full width
+   COLOUR ice page, ink; dark sky panels with six validated series hues (blue, orange, aqua, yellow, magenta, green) + grey
+   TYPE Space Grotesk 500/700 + Inter
+   LAYOUT laptop: title and figures across the top, galaxy full width, insights grid, network beside its detail list; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#041a23);--ink:light-dark(#06222e,#dff1f7);--soft:light-dark(#3d5a66,#9fbfcb);--line:light-dark(#b5d6e1,#1d4252);--card:light-dark(#f2fafc,#0b2f3d);--sky:#06222e;--skyink:#dff1f7;--skysoft:#8fb3bf;--pink:#e24d8b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.alt{background:var(--card);border-block:1px solid var(--line)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.2vw,50px);max-width:18ch}
+h2{font-size:clamp(22px,2.4vw,28px);margin-bottom:6px}
+h3{font-size:17px}
+p{margin:0}
+a{color:inherit}
+.sub{color:var(--soft);font-size:15px;max-width:72ch}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.lede{font-size:17px;margin-top:12px;max-width:62ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:12px 20px;border-top:2px solid var(--ink);padding-top:12px}
+.fn{font:700 clamp(26px,3vw,36px)/1 "Space Grotesk",sans-serif;white-space:nowrap}
+.fl{font-size:14px;color:var(--soft);margin-top:4px}
+.sky{background:var(--sky);color:var(--skyink);border-radius:8px;padding:14px;margin-top:18px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:#0c3443;border-radius:6px;padding:3px}
+.seg button{all:unset;cursor:pointer;font-size:13px;padding:6px 10px;border-radius:4px;color:var(--skysoft);white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--skyink);color:var(--sky);font-weight:600}
+.seg button:focus-visible{outline:2px solid var(--skyink)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 6px}
+.legend button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:4px 8px;border-radius:4px;color:var(--skyink)}
+.legend button[aria-pressed=false]{opacity:.4}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#gal{position:relative;height:min(68vh,640px);min-height:420px}
+#gal canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.tip{position:absolute;pointer-events:none;background:var(--skyink);color:var(--sky);font-size:13px;padding:6px 9px;border-radius:4px;max-width:280px;line-height:1.35;z-index:2}
+.note{font-size:13px;color:var(--skysoft);margin-top:8px}
+.ins{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;display:grid;gap:8px;align-content:start}
+.alt .card{background:var(--bg)}
+.tag{justify-self:start;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--line)}
+.tag.dq{background:color-mix(in srgb,var(--pink) 25%,transparent)}
+.card p{font-size:15px}
+.stat{font:600 14px "Space Grotesk",sans-serif}
+.card ul{list-style:none;margin:0;padding:0;font-size:13px}
+.card li{padding:5px 0;border-top:1px solid var(--line);line-height:1.35}
+.card li small{display:block;color:var(--soft)}
+.go{all:unset;cursor:pointer;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;justify-self:start}
+.go:focus-visible{outline:2px solid var(--ink)}
+.netwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:14px}
+#net{position:relative;height:min(72vh,680px);min-height:440px}
+#net svg{position:absolute;inset:0;width:100%;height:100%}
+#net text{font:12px Inter,sans-serif;fill:var(--skyink);paint-order:stroke;stroke:var(--sky);stroke-width:4px;pointer-events:none}
+#net circle{cursor:pointer}
+.side{color:var(--skyink);background:#0c3443;border-radius:6px;padding:14px;font-size:14px;overflow:auto;max-height:min(72vh,680px)}
+.side h3{font-size:20px;margin-bottom:4px}
+.side .k{color:var(--skysoft);font-size:13px}
+.side table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+.side td{color:var(--skyink);padding:5px 4px;border-top:1px solid #1d4a5a;vertical-align:top}
+.side td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.side button{all:unset;cursor:pointer;text-decoration:underline;text-decoration-color:#3c6d7d;text-underline-offset:3px}
+.spark{display:flex;align-items:end;gap:3px;height:34px;margin-top:8px}
+.spark i{flex:1;background:var(--skyink);opacity:.8;border-radius:2px 2px 0 0;min-height:2px}
+.spark+.sl{display:flex;justify-content:space-between;font-size:12px;color:var(--skysoft)}
+#q{font:16px Inter,sans-serif;padding:7px 10px;border-radius:6px;border:1px solid #3c6d7d;background:#0c3443;color:var(--skyink);width:220px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px 32px;font-size:15px;margin-top:12px}
+.how p{color:var(--soft)}
+.how b{color:var(--ink)}
+.panel{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));width:min(420px,calc(100vw - 32px));max-height:min(70vh,560px);overflow:auto;background:var(--bg);border:2px solid var(--ink);border-radius:8px;padding:16px 18px;box-shadow:6px 6px 0 color-mix(in srgb,var(--ink) 18%,transparent);z-index:5}
+.panel .x{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;background:none;color:var(--ink);font-size:22px;cursor:pointer;border-radius:6px}
+.panel h3{font-size:22px;margin:2px 36px 4px 0}
+.panel .k{font-size:13px;color:var(--soft)}
+.panel ul{list-style:none;margin:10px 0 0;padding:0}
+.panel li{padding:7px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.35}
+.panel li small{display:block;color:var(--soft);font-size:13px}
+.panel .spark i{background:var(--ink)}
+.panel .spark+.sl{color:var(--soft)}
+#load{font-size:14px;color:var(--skysoft);padding:20px}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.netwrap{grid-template-columns:minmax(0,1fr)}.side{max-height:none}}
+</style>
+</head>
+<body>
+
+<section class="band"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Kristopher Kinzler</a><span>/</span><a href="/projects/">Projects</a><span>/</span><a href="/projects/ingest-engine/">Ingest Engine</a><span>/</span><span>Map</span></nav>
+  <div class="top">
+    <div>
+      <h1>A map of what the AI industry talked about in November</h1>
+      <p class="lede">Every passage the Ingest Engine stored is placed by meaning, so related talk lands close together. Underneath sits a network of the terms that show up together more than chance would predict, and the insights both views surfaced.</p>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+  <div class="sky">
+    <div class="bar">
+      <div class="seg" id="weeks" role="group" aria-label="Week"></div>
+      <div class="legend" id="regions"></div>
+    </div>
+    <div id="gal"><div id="load">Loading 22,966 passages…</div><canvas id="cv" aria-label="Map of passages coloured by topic region"></canvas></div>
+    <p class="note">Each dot is one passage. Position comes from its meaning (embeddings, flattened to 2D), so distance is only roughly meaningful. Pick a week to light up what was said then; click a dot to open its topic.</p>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>What the map and the network turned up</h2>
+  <p class="sub">Fifteen insights, ranked by how strong the signal is, how many separate sources show it, and how recent it is. "Rising" compares the last two weeks with the two before, as a share of everything read, so the mid-November backlog doesn't inflate it.</p>
+  <div class="ins" id="ins"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>The term network</h2>
+  <p class="sub">118 companies, products, people and ideas. A line means two terms appear in the same passage more often than chance, in at least four different sources. Colours are communities the network found on its own. Click a term to see its strongest links.</p>
+  <div class="sky">
+    <div class="bar">
+      <div class="seg" id="nweeks" role="group" aria-label="Week"></div>
+      <div style="display:flex;gap:8px;align-items:center"><label for="q" style="font-size:13px;color:var(--skysoft)">Find a term</label><input id="q" list="terms" placeholder="e.g. distillation"><datalist id="terms"></datalist></div>
+    </div>
+    <div class="legend" id="comms" style="margin-bottom:8px"></div>
+    <div class="netwrap"><div id="net"></div><div class="side" id="side"></div></div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>How this was built</h2>
+  <div class="how">
+    <p><b>The galaxy.</b> The engine's 1,024-number embedding for each passage, reduced with PCA and t-SNE to two dimensions, then grouped into 36 topics with k-means. Topic names were written by hand from each group's most distinctive words and central passages.</p>
+    <p><b>The network.</b> 118 terms matched in every passage. Two terms are linked when they co-occur more than chance predicts (normalised PMI above 0.08), in at least 10 passages from at least 4 different sources, so one chatty show can't make a link alone.</p>
+    <p><b>Limits.</b> Five weeks of data, uneven intake in mid-November, and a hand-made term list (the engine's own company tagging isn't running yet). Co-occurrence is a lead, not a cause.</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap foot"><span>Data as of Dec 3, 2026. Titles and links only, no full articles or transcripts. Also see the questions the engine answers: <a href="/projects/ingest-engine/questions/ai-up-and-comers/">who's coming up in AI</a> and <a href="/projects/ingest-engine/questions/open-vs-closed-gap/">will open models catch up</a>.</span><span>© 2026 Kristopher Kinzler</span></div></section>
+
+<aside class="panel" id="panel" hidden aria-live="polite"></aside>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtD=s=>{if(!s)return '';const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-US',{month:'short',day:'numeric'})};
+const REG=['Compute & chips','Models & research','Agents & building','Business & money','Policy & society','Other'];
+const RC={'Compute & chips':'#338ced','Models & research':'#e76624','Agents & building':'#00a888','Business & money':'#d28e05','Policy & society':'#e24d8b','Other':'#7d8f96'};
+const CC=['#e24d8b','#e76624','#00a888','#338ced','#d28e05','#0aac23'];
+const CN=['Frontier labs & safety','Models, open weights & benchmarks','Agents & coding','Chips, China & Nvidia','Work, money & the physical world','Big tech & platforms'];
+const WL=['All weeks','Nov 2','Nov 9','Nov 16','Nov 23','Nov 30'];
+let G,NW,INS,week=-1,hide=new Set(),nweek=-1,sel=null;
+
+Promise.all(['galaxy.json','network.json','insights.json'].map(f=>fetch(f).then(r=>r.json()))).then(([g,n,i])=>{G=g;NW=n;INS=i;$('#load').remove();init()}).catch(()=>{$('#load').textContent="Couldn't load the map data."});
+
+function spark(v,lab){const mx=Math.max(...v,1e-9);return `<div class="spark">${v.map(x=>`<i style="height:${Math.max(4,x/mx*100)}%"></i>`).join('')}</div><div class="sl"><span>${lab[0]}</span><span>${lab[1]}</span></div>`}
+
+function init(){
+  $('#figs').innerHTML=[[G.pts.length.toLocaleString(),'passages placed'],[G.clusters.length,'topics found'],[NW.nodes.length,'terms tracked'],[NW.edges.length,'links shown']].map(([n,l])=>`<div><div class="fn">${n}</div><div class="fl">${l}</div></div>`).join('');
+  $('#weeks').innerHTML=WL.map((l,i)=>`<button type="button" data-w="${i-1}" aria-pressed="${i===0}">${l}</button>`).join('');
+  $('#weeks').onclick=e=>{const b=e.target.closest('button');if(!b)return;week=+b.dataset.w;$('#weeks').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
+  $('#regions').innerHTML=REG.map(r=>`<button type="button" data-r="${r}" aria-pressed="true"><i style="background:${RC[r]}"></i>${r}</button>`).join('');
+  $('#regions').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=b.dataset.r;hide.has(r)?hide.delete(r):hide.add(r);b.setAttribute('aria-pressed',!hide.has(r));draw()};
+  galaxy(); insights(); network();
+}
+
+/* ---------- galaxy ---------- */
+let cv,ctx,W,H,sx,sy,grid;
+function galaxy(){
+  cv=$('#cv');ctx=cv.getContext('2d');
+  const box=$('#gal');
+  const resize=()=>{const r=box.getBoundingClientRect(),dpr=window.devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);const pad=18,kx=(W-2*pad)/1000,ky=(H-2*pad)/1000;sx=v=>pad+v*kx;sy=v=>pad+v*ky;index();draw()};
+  new ResizeObserver(resize).observe(box);
+  const tip=document.createElement('div');tip.className='tip';tip.hidden=true;box.appendChild(tip);
+  cv.addEventListener('pointermove',e=>{const p=near(e);if(!p){tip.hidden=true;return}const c=G.clusters[p[2]];tip.hidden=false;tip.textContent=`${c.label} · ${c.n.toLocaleString()} passages`;const r=box.getBoundingClientRect();let x=e.clientX-r.left+12,y=e.clientY-r.top+12;if(x>W-290)x-=300;tip.style.left=x+'px';tip.style.top=y+'px'});
+  cv.addEventListener('pointerleave',()=>tip.hidden=true);
+  cv.addEventListener('click',e=>{const p=near(e);if(p)cluster(p[2])});
+}
+function index(){grid=new Map();G.pts.forEach(p=>{const k=Math.floor(sx(p[0])/12)+','+Math.floor(sy(p[1])/12);(grid.get(k)||grid.set(k,[]).get(k)).push(p)})}
+function near(e){const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,bd=144;for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){(grid.get((Math.floor(x/12)+i)+','+(Math.floor(y/12)+j))||[]).forEach(p=>{if(hide.has(G.clusters[p[2]].region))return;const d=(sx(p[0])-x)**2+(sy(p[1])-y)**2;if(d<bd){bd=d;best=p}})}return best}
+function draw(){
+  if(!ctx)return;ctx.clearRect(0,0,W,H);
+  const r=W<600?1.3:1.7;
+  for(const pass of [0,1]){
+    G.pts.forEach(p=>{const c=G.clusters[p[2]];if(hide.has(c.region))return;const on=week<0||p[3]===week;if((pass===1)!==on)return;
+      ctx.globalAlpha=on?(week<0?.55:.9):.07;ctx.fillStyle=RC[c.region];ctx.beginPath();ctx.arc(sx(p[0]),sy(p[1]),on&&week>=0?r+.4:r,0,6.283);ctx.fill()});
+  }
+  ctx.globalAlpha=1;ctx.font='600 12px Inter,sans-serif';ctx.textAlign='center';ctx.lineJoin='round';
+  const boxes=[];
+  [...G.clusters].sort((a,b)=>b.n-a.n).forEach(c=>{if(hide.has(c.region))return;const w=ctx.measureText(c.label).width+8,h=16,x=Math.min(W-w/2-2,Math.max(w/2+2,sx(c.cx))),y=sy(c.cy);
+    if(boxes.some(b=>x-w/2<b[2]&&x+w/2>b[0]&&y-h<b[3]&&y>b[1]))return;if(W<600&&c.n<650)return;boxes.push([x-w/2,y-h,x+w/2,y]);
+    ctx.strokeStyle='#06222e';ctx.lineWidth=4;ctx.strokeText(c.label,x,y-4);ctx.fillStyle='#dff1f7';ctx.fillText(c.label,x,y-4)});
+}
+function cluster(id){
+  const c=G.clusters[id];
+  openP(`<div class="k"><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${RC[c.region]};margin-right:6px"></i>${esc(c.region)}</div><h3>${esc(c.label)}</h3>
+  <p style="font-size:14px">${c.n.toLocaleString()} passages, mostly from ${c.shows.map(esc).join(', ')}.</p>
+  <div class="k" style="margin-top:10px">Share of everything read, by week</div>${spark(c.share.slice(1),['Nov 9','Nov 30'])}
+  <div class="k" style="margin-top:12px">Passages near the middle of this topic</div>
+  <ul>${c.samples.map(s=>`<li>${s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`:esc(s.title)}<small>${esc(s.show)} · ${fmtD(s.date)}</small></li>`).join('')}</ul>`);
+}
+
+/* ---------- insights ---------- */
+function insights(){
+  $('#ins').innerHTML=INS.map((c,i)=>`<article class="card"><span class="tag${c.kind==='Data quality'?' dq':''}">${esc(c.kind)}</span><h3>${esc(c.title)}</h3><p>${esc(c.body)}</p><div class="stat">${esc(c.stat)}${c.shows&&c.kind!=='Data quality'&&!/sources/.test(c.stat)?` · ${c.shows} sources`:''}</div>
+  ${c.ev.length?`<ul>${c.ev.slice(0,3).map(e=>`<li>${e.url?`<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a>`:esc(e.title)}<small>${esc(e.show)} · ${fmtD(e.date)}</small></li>`).join('')}</ul>`:''}
+  ${c.terms.length&&NW.nodes.some(n=>n.id===c.terms[0])?`<button class="go" type="button" data-t="${esc(c.terms[0])}">See it in the network</button>`:''}</article>`).join('');
+  $('#ins').onclick=e=>{const b=e.target.closest('.go');if(!b)return;pick(b.dataset.t);$('#net').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})};
+}
+
+/* ---------- network ---------- */
+function network(){
+  const byId=Object.fromEntries(NW.nodes.map(n=>[n.id,n]));
+  $('#terms').innerHTML=NW.nodes.map(n=>`<option value="${esc(n.id)}">`).join('');
+  $('#q').addEventListener('change',e=>{if(byId[e.target.value])pick(e.target.value)});
+  $('#comms').innerHTML=CN.map((n,i)=>`<span style="display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:2px 8px"><i style="width:10px;height:10px;border-radius:50%;display:inline-block;background:${CC[i]}"></i>${n}</span>`).join('');
+  $('#nweeks').innerHTML=['All weeks','Nov 9','Nov 16','Nov 23','Nov 30'].map((l,i)=>`<button type="button" data-w="${i-1}" aria-pressed="${i===0}">${l}</button>`).join('');
+  $('#nweeks').onclick=e=>{const b=e.target.closest('button');if(!b)return;nweek=+b.dataset.w;$('#nweeks').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawNet()};
+  const xs=NW.nodes.map(n=>n.x),ys=NW.nodes.map(n=>n.y);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  let W,H;
+  window.drawNet=()=>{
+    const el=$('#net');W=el.clientWidth;H=el.clientHeight;const pad=46;
+    const X=v=>pad+(v-x0)/(x1-x0)*(W-2*pad),Y=v=>pad+(v-y0)/(y1-y0)*(H-2*pad);
+    const size=n=>{const v=nweek<0?n.n/2000:(n.wk[nweek]/NW.wtot[nweek])/((n.n)/NW.wtot.reduce((a,b)=>a+b,0))*n.n/2000;return Math.max(3,Math.min(26,4+Math.sqrt(v*2000)/2.4))};
+    const nb=sel?new Set(NW.edges.filter(e=>e.a===sel||e.b===sel).flatMap(e=>[e.a,e.b])):null;
+    let g='';
+    NW.edges.forEach(e=>{const a=byId[e.a],b=byId[e.b];if(!a||!b)return;const act=nweek<0||e.w[nweek]>0;const hl=sel&&(e.a===sel||e.b===sel);
+      const op=sel?(hl?.85:.04):(act?Math.min(.5,.08+e.p*.7):.03);
+      g+=`<line x1="${X(a.x)}" y1="${Y(a.y)}" x2="${X(b.x)}" y2="${Y(b.y)}" stroke="${hl?'#dff1f7':'#8fb3bf'}" stroke-opacity="${op}" stroke-width="${hl?1+e.p*4:.6+e.p*2}"/>`});
+    const lab=[];
+    [...NW.nodes].sort((a,b)=>b.n-a.n).forEach(n=>{const r=size(n),dim=sel&&!nb.has(n.id);
+      g+=`<circle data-id="${esc(n.id)}" cx="${X(n.x)}" cy="${Y(n.y)}" r="${r}" fill="${CC[n.c]}" fill-opacity="${dim?.15:.9}" stroke="${n.id===sel?'#fff':'#06222e'}" stroke-width="${n.id===sel?3:1.5}" tabindex="0"><title>${esc(n.id)}: ${n.n.toLocaleString()} passages</title></circle>`;
+      const show=sel?nb.has(n.id):(n.n>=260||n.b>.03);
+      if(show&&(W>600||n.n>600||sel)){const x=X(n.x),y=Y(n.y)-r-4,w=n.id.length*6.6;if(!lab.some(b=>Math.abs(b[0]-x)<(w+b[2])/2&&Math.abs(b[1]-y)<14)){lab.push([x,y,w]);g+=`<text x="${x}" y="${y}" text-anchor="middle"${dim?' opacity=".3"':''}>${esc(n.id)}</text>`}}
+    });
+    el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Network of co-occurring terms">${g}</svg>`;
+  };
+  $('#net').addEventListener('click',e=>{const id=e.target.dataset?.id;id?pick(id):(sel=null,drawNet(),side())});
+  $('#net').addEventListener('keydown',e=>{const id=e.target.dataset?.id;if(id&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(id)}});
+  window.pick=id=>{sel=id;$('#q').value=id;drawNet();side()};
+  window.side=()=>{
+    if(!sel){$('#side').innerHTML=`<div class="k">The strongest links overall</div><table>${[...NW.edges].sort((a,b)=>b.p*Math.log(b.n)-a.p*Math.log(a.n)).slice(0,14).map(e=>`<tr><td><button type="button" data-t="${esc(e.a)}">${esc(e.a)}</button> + <button type="button" data-t="${esc(e.b)}">${esc(e.b)}</button></td><td class="n">${e.n}</td></tr>`).join('')}</table><p class="k" style="margin-top:8px">Numbers are passages where both appear.</p>`;return}
+    const n=byId[sel],links=NW.edges.filter(e=>e.a===sel||e.b===sel).sort((a,b)=>b.p*Math.log(b.n)-a.p*Math.log(a.n)).slice(0,14);
+    const tot=NW.wtot.reduce((a,b)=>a+b,0),share=n.wk.map((v,i)=>v/NW.wtot[i]),r=(share[2]+share[3])/((share[0]+share[1])||1e-9);
+    $('#side').innerHTML=`<div class="k">${esc(CN[n.c])} · ${esc(n.kind)}</div><h3>${esc(n.id)}</h3><div>${n.n.toLocaleString()} passages · ${n.shows} sources · ${r>=1.15?'rising':r<=.85?'falling':'steady'} (${r.toFixed(2)}x)</div>
+    ${spark(share,['Nov 9','Nov 30'])}
+    <table>${links.map(e=>{const o=e.a===sel?e.b:e.a;return `<tr><td><button type="button" data-t="${esc(o)}">${esc(o)}</button>${e.r>=2.5?' <span class="k">new</span>':''}</td><td class="n">${e.n} · ${e.s} src</td></tr>`}).join('')}</table>
+    <p style="margin-top:10px"><button type="button" data-clear="1">Clear selection</button></p>`;
+  };
+  $('#side').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.dataset.clear?(sel=null,$('#q').value='',drawNet(),side()):pick(b.dataset.t)};
+  new ResizeObserver(()=>drawNet()).observe($('#net'));side();
+}
+
+function openP(h){const p=$('#panel');p.innerHTML=`<button class="x" type="button" aria-label="Close">×</button>`+h;p.hidden=false;p.querySelector('.x').onclick=()=>p.hidden=true;p.querySelector('.x').focus()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#panel').hidden=true});
+}
+</script>
+</body>
+</html>
