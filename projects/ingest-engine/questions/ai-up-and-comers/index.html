@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Who's Coming Up in AI · Ingest Engine · Kristopher Kinzler</title>
+<meta name="description" content="The Ingest Engine's first standing question: which kinds of AI are being built right now, and who are the up-and-comers? Answered from five weeks of podcasts, videos and articles.">
+<meta property="og:title" content="Who's coming up in AI: asked of the Ingest Engine">
+<meta property="og:description" content="The Ingest Engine's first standing question: which kinds of AI are being built right now, and who are the up-and-comers? Answered from five weeks of podcasts, videos and articles.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5fcf'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3EKK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+.crumbs{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:14px;margin-bottom:22px;color:var(--soft)}
+.crumbs a{color:var(--ink);text-decoration:none;font-weight:600}
+.crumbs a:hover{text-decoration:underline}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;font-size:14px;color:var(--soft)}
+/* VOICE work: an analyst's answer page, the engine's first standing question
+   IDEA a research desk's "current view" memo: the answer, the evidence timeline, the pile of open leads
+   PICTURE swimlane timeline: one lane per category, each company a dot at the day the engine first read about it, sized by round
+   COLOUR ice ground, ink, hot pink for the lead category; night ink ground
+   TYPE Space Grotesk 500/700 + Inter
+   LAYOUT laptop: answer + figures across the top, timeline full width below; phone: answer, figures, timeline (scrolls inside), lists */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--soft:light-dark(#3d5a66,#9fbfcb);--line:light-dark(#b5d6e1,#1d4252);--card:light-dark(#f2fafc,#0b2f3d);--pink:#ff2e7e;--dot:light-dark(#06222e,#bfe3ef)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.4vw,50px);font-weight:700;max-width:17ch}
+h2{font-size:clamp(22px,2.4vw,28px);font-weight:700;margin-bottom:6px}
+h3{font-size:18px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+.q{font:500 15px/1.4 "Space Grotesk",sans-serif;color:var(--soft);margin-bottom:10px}
+.q b{color:var(--ink)}
+.q-top{margin-bottom:8px}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.answer{font-size:17px;max-width:62ch;margin-top:14px}
+.answer b{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--pink) 30%,transparent) 0)}
+.old{color:var(--soft);font-weight:500}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:14px;color:var(--soft)}
+.conf{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink)}
+.conf i{display:inline-block;width:34px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--pink) 55%,var(--line) 0)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:14px 22px;border-top:2px solid var(--ink);padding-top:14px}
+.fig-n{font:700 clamp(30px,3.4vw,40px)/1 "Space Grotesk",sans-serif;white-space:nowrap}
+.fig-l{font-size:14px;color:var(--soft);margin-top:4px}
+.lanes{margin-top:clamp(22px,3vw,34px);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 16px 10px}
+.lanes-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;align-items:baseline;margin-bottom:6px}
+.lanes-h p{font-size:14px;color:var(--soft)}
+.scroll{overflow-x:auto}
+#tl{position:relative;height:560px;min-width:640px}
+#tl svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#tl text{font:13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px}
+#tl .cat{font-weight:600}
+#tl .ax{fill:var(--soft)}
+#tl circle{cursor:pointer;transition:r .15s}
+#tl circle:focus{outline:none;stroke:var(--pink);stroke-width:3px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--soft);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;border-radius:50%;background:var(--dot);opacity:.85}
+.panel{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));width:min(420px,calc(100vw - 32px));max-height:min(70vh,560px);overflow:auto;background:var(--bg);border:2px solid var(--ink);border-radius:8px;padding:16px 18px;box-shadow:6px 6px 0 color-mix(in srgb,var(--ink) 18%,transparent);z-index:5}
+.panel .x{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;background:none;color:var(--ink);font-size:22px;cursor:pointer;border-radius:6px}
+.panel .x:hover{background:var(--line)}
+.pcat{font-size:13px;color:var(--soft);margin-bottom:2px}
+.ph{font-size:16px;margin:8px 0 10px;font-weight:600}
+.pstat{font-size:14px;color:var(--soft);margin-bottom:10px}
+.ev{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.ev li{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.4}
+.ev small{display:block;color:var(--soft);font-size:13px}
+.spark{display:flex;align-items:end;gap:3px;height:34px}
+.spark i{flex:1;background:var(--dot);opacity:.75;border-radius:2px 2px 0 0;min-height:2px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px;margin-top:18px}
+.cat-c{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px}
+.cat-c.lead{border-color:var(--pink);box-shadow:inset 4px 0 0 var(--pink)}
+.cat-top{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:12px;align-items:end;margin-bottom:10px}
+.cat-top p{font-size:14px;color:var(--soft);margin-top:4px}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:7px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.35}
+.rows button{all:unset;cursor:pointer;font-weight:600;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.rows button:hover,.rows button:focus-visible{text-decoration-color:var(--pink)}
+.rows .amt{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.rows .hd{grid-column:1/-1;color:var(--soft)}
+.pile{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:18px}
+.pile article{border-top:3px solid var(--ink);padding-top:10px}
+.pile p{font-size:15px;margin-top:6px}
+.pile small{display:block;font-size:13px;color:var(--soft);margin-top:8px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px 32px;font-size:15px;margin-top:12px}
+.how p{color:var(--soft)}
+.how b{color:var(--ink)}
+.dark-band{background:var(--card);border-block:1px solid var(--line)}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){#tl circle{transition:none}}
+</style>
+</head>
+<body>
+
+<section class="band"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Kristopher Kinzler</a><span>/</span><a href="/projects/">Projects</a><span>/</span><a href="/projects/ingest-engine/">Ingest Engine</a><span>/</span><span>Questions</span></nav>
+  <p class="q q-top">Standing question · asked Dec 3, 2026 · <b>What kinds of AI are being built right now, and who are the up-and-comers?</b></p>
+  <div class="top">
+    <div>
+      <h1>Robots, non-Nvidia chips and single-job agents are drawing the most new rounds</h1>
+      <p class="answer" id="answer">Loading the engine's reading…</p>
+      <div class="meta"><span class="conf"><i></i>Medium confidence</span><span id="span"></span></div>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+
+  <div class="lanes">
+    <div class="lanes-h"><h2>When each company showed up in what the engine read</h2><p>Dot = first mention · size = new round · tap a dot for the evidence</p></div>
+    <div class="scroll"><div id="tl" role="img" aria-label="Timeline of AI up-and-comers by category"></div></div>
+    <div class="legend" id="legend"></div>
+  </div>
+</div></section>
+
+<section class="band dark-band"><div class="wrap">
+  <h2>The categories, ranked by new rounds since Nov 1</h2>
+  <p style="color:var(--soft);font-size:15px;max-width:70ch">Bars show each category's share of everything the engine read, week by week, so the late-November backlog doesn't inflate it. Amounts are as reported in the sources; some rounds closed earlier and were only discussed now.</p>
+  <div class="cats" id="cats"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Holding pile: leads the engine isn't sure belong in the answer</h2>
+  <p style="color:var(--soft);font-size:15px;max-width:70ch">Each night these get re-checked against new material. They're promoted into the answer when backed up, and dropped when they go stale.</p>
+  <div class="pile" id="pile"></div>
+</div></section>
+
+<section class="band dark-band"><div class="wrap">
+  <h2>How this answer was made</h2>
+  <div class="how">
+    <p><b>What it read.</b> <span id="howread"></span> Sponsor reads were left out.</p>
+    <p><b>How it found companies.</b> Names were matched in the text and every "raised $X" sentence was pulled out, then checked by hand to drop investment funds, regions and non-AI firms. Rounds that closed before November count as context, not new money. This first answer was put together by hand; next, the engine updates it every night.</p>
+    <p><b>What it can't see.</b> Only five weeks of data, and intake jumped when the backlog came in around Nov 16. Funding news from outlets the engine doesn't follow is missing. "First seen" is when the engine read about a company, not when it was founded or funded.</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap foot"><span>Claims are as reported by the linked sources. Titles and links only, no full articles or transcripts. <a href="/projects/ingest-engine/">How the engine works</a></span><span>© 2026 Kristopher Kinzler</span></div></section>
+
+<aside class="panel" id="panel" hidden aria-live="polite"></aside>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=m=>m==null?'':m>=1000?'$'+(m/1000).toFixed(m%1000?1:0).replace(/\.0$/,'')+'B':'$'+(m<10?m.toFixed(1).replace(/\.0$/,''):Math.round(m))+'M';
+const fmtD=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-US',{month:'short',day:'numeric'})};
+let D,cats,byName={};
+
+fetch('answer.json').then(r=>r.json()).then(j=>{D=j;init()}).catch(()=>{$('#answer').textContent="Couldn't load the engine's data file."});
+
+function init(){
+  const C=D.companies; C.forEach(c=>byName[c.name]=c);
+  const order=[...new Set(C.map(c=>c.cat))];
+  const total=D.totals.reduce((a,b)=>a+b,0);
+  cats=order.map(name=>{
+    const cs=C.filter(c=>c.cat===name);
+    const share=D.weeks.map((w,i)=>cs.reduce((a,c)=>a+c.weekly[i],0)/D.totals[i]*1000);
+    const nw=cs.filter(c=>c.amount&&!c.earlier);
+    return {name,cs,sum:nw.reduce((a,c)=>a+c.amount,0),r:nw.length,share,n:cs.length};
+  }).sort((a,b)=>b.r-a.r||b.sum-a.sum);
+  const lead=['Robotics & physical AI','Chips & compute','Agents & enterprise AI'];
+  const isNew=c=>c.amount&&!c.earlier;
+  const rounds=C.filter(isNew), newSum=rounds.reduce((a,c)=>a+c.amount,0);
+  const top=[...rounds].sort((a,b)=>b.amount-a.amount);
+  const cn=n=>cats.find(c=>c.name===n);
+  $('#answer').innerHTML=`Across ${total.toLocaleString()} passages from Nov 1 to Dec 3, the engine found <b>${C.length} AI companies on the rise</b> in ${cats.length} categories, and ${rounds.length} new funding rounds. Most of them land in three places: <b>robots that work in the physical world</b> (${cn('Robotics & physical AI').r} rounds: Genesis AI, Agile Robots, MegaRobo, Sunrise), <b>chips and compute that aren't Nvidia's</b> (${cn('Chips & compute').r} rounds, ${money(cn('Chips & compute').sum)}: Tenstorrent, Fractile, FuriosaAI, a $277M seed for Marlowe) and <b>agents that do one job</b> (Sierra's ${money(1750)} for customer service, plus a wave of agents that police other agents). The largest single round was ${esc(top[0].name)}'s ${money(top[0].amount)} for drug discovery, which on its own puts health first by dollars.`;
+  $('#span').textContent=`${D.weeks.length} weeks · ${total.toLocaleString()} passages · as of Dec 3`;
+  const newcos=C.filter(c=>c.items<=3).length;
+  $('#figs').innerHTML=[[C.length,'companies rising'],[rounds.length,'new rounds since Nov 1'],[money(newSum),'raised in those rounds'],[newcos,'named in 3 items or fewer']].map(([n,l])=>`<div><div class="fig-n">${n}</div><div class="fig-l">${l}</div></div>`).join('');
+  $('#howread').textContent=`${total.toLocaleString()} passages from podcasts, YouTube transcripts and articles published Nov 1 – Dec 3, 2026.`;
+  drawCats(lead); drawPile(); timeline(lead);
+  $('#legend').innerHTML=[20,500,5000].map(m=>`<span><i class="sw" style="width:${2*rad(m)}px;height:${2*rad(m)}px"></i>${money(m)}</span>`).join('')+`<span><i class="sw" style="width:12px;height:12px;background:none;border:2px solid var(--dot)"></i>round closed before November</span><span><i class="sw" style="width:9px;height:9px;opacity:.35"></i>no round reported</span><span><i class="sw" style="width:12px;height:12px;background:var(--pink);opacity:1"></i>where the new money leads</span>`;
+}
+const rad=m=>m?Math.min(24,Math.max(4,Math.sqrt(m)*0.32)):4.5;
+
+function timeline(lead){
+  const el=$('#tl');
+  const t0=new Date(2026,10,1).getTime(),t1=new Date(2026,11,4).getTime();
+  const draw=()=>{
+    const W=el.clientWidth,H=el.clientHeight,L=Math.min(210,Math.max(150,W*.2)),R=24,T=26,B=30;
+    const lane=(H-T-B)/cats.length;
+    const x=s=>{const [y,m,d]=s.split('-').map(Number);return L+(new Date(y,m-1,d).getTime()-t0)/(t1-t0)*(W-L-R)};
+    let g='';const labels=[];
+    [['2026-11-01','Nov 1'],['2026-11-09','Nov 9'],['2026-11-16','Nov 16'],['2026-11-23','Nov 23'],['2026-12-01','Dec 1']].forEach(([d,l])=>{const X=x(d);g+=`<line x1="${X}" x2="${X}" y1="${T-6}" y2="${H-B}" stroke="var(--line)"/><text class="ax" x="${X}" y="${H-B+20}" text-anchor="middle">${l}</text>`});
+    cats.forEach((c,i)=>{
+      const y=T+lane*i+lane/2, hot=lead.includes(c.name);
+      g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-dasharray="2 4"/>`;
+      g+=`<text class="cat" x="${L-12}" y="${y+4}" text-anchor="end"${hot?' style="fill:var(--pink)"':''}>${esc(c.name.replace(' & ',' & '))}</text>`;
+      const placed=[];
+      [...c.cs].sort((a,b)=>(b.amount||0)-(a.amount||0)).forEach(co=>{
+        let X=x(co.first),r=co.earlier?6:rad(co.amount),Y=y,k=0;
+        while(placed.some(p=>Math.hypot(p.X-X,p.Y-Y)<p.r+r+1)&&k<12){k++;Y=y+(k%2?-1:1)*Math.ceil(k/2)*Math.min(7,lane/5)}
+        placed.push({X,Y,r,co});
+      });
+      placed.sort((a,b)=>b.r-a.r).forEach(p=>{
+        const nw=p.co.amount&&!p.co.earlier, fill=hot&&nw?'var(--pink)':'var(--dot)';
+        const look=p.co.earlier?`fill="var(--card)" stroke="var(--dot)" stroke-width="2"`:`fill="${fill}" fill-opacity="${nw?.85:.35}" stroke="var(--card)" stroke-width="1.5"`;
+        g+=`<circle tabindex="0" data-n="${esc(p.co.name)}" cx="${p.X}" cy="${p.Y}" r="${p.r}" ${look}><title>${esc(p.co.name)}: ${esc(p.co.headline)}</title></circle>`;
+      });
+      const lab=placed.filter(p=>p.co.amount&&!p.co.earlier).sort((a,b)=>b.co.amount-a.co.amount).slice(0,W<760?1:2);
+      lab.forEach(p=>{const tw=p.co.name.length*7.4,right=p.X+p.r+6+tw<W-R,x0=right?p.X+p.r+5:p.X-p.r-5-tw;
+        if(labels.some(b=>Math.abs(b.y-y)<1&&x0<b.x1&&x0+tw>b.x0)||placed.some(q=>q!==p&&q.r>9&&q.X+q.r>x0&&q.X-q.r<x0+tw&&Math.abs(q.Y-p.Y)<q.r+6))return;
+        labels.push({y,x0,x1:x0+tw});g+=`<text x="${right?p.X+p.r+5:p.X-p.r-5}" y="${p.Y+4}" text-anchor="${right?'start':'end'}" style="pointer-events:none">${esc(p.co.name)}</text>`});
+    });
+    el.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
+  };
+  const ro=new ResizeObserver(draw);ro.observe(el);
+  el.addEventListener('click',e=>{const n=e.target.dataset?.n;if(n)show(n)});
+  el.addEventListener('keydown',e=>{const n=e.target.dataset?.n;if(n&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(n)}});
+}
+
+function drawCats(lead){
+  $('#cats').innerHTML=cats.map(c=>`<article class="cat-c${lead.includes(c.name)?' lead':''}">
+    <div class="cat-top"><div><h3>${esc(c.name)}</h3><p>${c.n} companies · ${c.r} new round${c.r===1?'':'s'}${c.r?`, ${money(c.sum)}`:''}</p></div>
+    <div class="spark" title="Share of what the engine read, by week (Nov 2 – Nov 30)">${c.share.map(v=>`<i style="height:${Math.max(6,v/Math.max(...c.share)*100)}%"></i>`).join('')}</div></div>
+    <ul class="rows">${[...c.cs].sort((a,b)=>(!b.earlier&&b.amount||0)-(!a.earlier&&a.amount||0)||(b.amount||0)-(a.amount||0)||b.items-a.items).map(co=>`<li><button type="button" data-n="${esc(co.name)}">${esc(co.name)}</button><span class="amt${co.earlier?' old':''}">${co.earlier&&co.amount?'earlier · ':''}${money(co.amount)||'·'}</span><span class="hd">${esc(co.headline)}</span></li>`).join('')}</ul>
+  </article>`).join('');
+  $('#cats').addEventListener('click',e=>{const n=e.target.closest('button')?.dataset.n;if(n)show(n)});
+}
+
+function drawPile(){
+  $('#pile').innerHTML=D.holding.map(h=>`<article><h3>${esc(h.t)}</h3><p>${esc(h.why)}</p><small>${esc(h.src)}</small></article>`).join('');
+}
+
+function show(n){
+  const c=byName[n],p=$('#panel');if(!c)return;
+  const mx=Math.max(...c.weekly,1);
+  p.innerHTML=`<button class="x" type="button" aria-label="Close">×</button>
+    <div class="pcat">${esc(c.cat)}</div><h3 style="font-size:24px">${esc(c.name)}</h3>
+    <p class="ph">${esc(c.headline)}</p>
+    <p class="pstat">${esc(c.what)}. Mentioned in ${c.items} item${c.items===1?'':'s'} from ${c.shows} source${c.shows===1?'':'s'}; first seen ${fmtD(c.first)}, last ${fmtD(c.last)}.</p>
+    <div class="spark" style="height:28px;margin-bottom:12px" title="Mentions per week">${c.weekly.map(v=>`<i style="height:${Math.max(4,v/mx*100)}%"></i>`).join('')}</div>
+    <ul class="ev">${c.evidence.map(e=>`<li>${e.url&&!e.audio?`<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a>`:esc(e.title)}<small>${esc(e.show)} · ${e.kind} · ${fmtD(e.date)}</small></li>`).join('')}</ul>`;
+  p.hidden=false;p.querySelector('.x').onclick=()=>{p.hidden=true};p.querySelector('.x').focus();
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#panel').hidden=true});
+}
+</script>
+</body>
+</html>
